@@ -25,17 +25,17 @@ export function PhotoFrame({
 }: PhotoFrameProps) {
   const dims =
     size === "sm"
-      ? "w-32 h-36"
+      ? "w-28 h-32 sm:w-32 sm:h-36"
       : size === "lg"
-      ? "w-60 h-68 sm:w-64 sm:h-72"
-      : "w-44 h-52 sm:w-52 sm:h-60";
+      ? "w-52 h-60 max-w-[72vw] sm:w-64 sm:h-72"
+      : "w-40 h-48 max-w-[68vw] sm:w-52 sm:h-60";
 
   const squareDims =
     size === "sm"
-      ? "w-32 h-32"
+      ? "w-28 h-28 sm:w-32 sm:h-32"
       : size === "lg"
-      ? "w-56 h-56 sm:w-64 sm:h-64"
-      : "w-44 h-44 sm:w-52 sm:h-52";
+      ? "w-52 h-52 max-w-[72vw] sm:w-64 sm:h-64"
+      : "w-40 h-40 max-w-[68vw] sm:w-52 sm:h-52";
 
   const imageContent = src ? (
     // eslint-disable-next-line @next/next/no-img-element

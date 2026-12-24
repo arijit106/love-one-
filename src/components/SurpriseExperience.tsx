@@ -112,7 +112,7 @@ export function SurpriseExperience({
       )}
 
       {/* Minimal top control bar (music + optional close in preview) */}
-      <div className="relative z-20 flex items-center justify-between px-4 sm:px-6 pt-4 sm:pt-5">
+      <div className="relative z-20 flex items-center justify-between px-4 sm:px-6 pt-[max(1rem,env(safe-area-inset-top))] sm:pt-5">
         <div className="flex items-center gap-2">
           <span
             className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.22em] font-semibold opacity-75"
@@ -148,7 +148,7 @@ export function SurpriseExperience({
       </div>
 
       {/* Main Centered Experience */}
-      <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-5 sm:px-8 py-10">
+      <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 sm:px-8 py-6 sm:py-10">
         <AnimatePresence mode="wait">
           {/* SCREEN 1: WELCOME */}
           {screen === 1 && (
@@ -185,7 +185,7 @@ export function SurpriseExperience({
                     ? surprise.custom_occasion
                     : surprise.occasion}
                 </p>
-                <h1 className="font-serif text-4xl sm:text-5xl font-bold leading-tight">
+                <h1 className="font-serif text-3xl sm:text-5xl font-bold leading-tight break-words">
                   Hey {displayName} ❤️
                 </h1>
                 <p
@@ -289,7 +289,9 @@ export function SurpriseExperience({
               className="w-full max-w-xl"
             >
               <div
-                className={`relative rounded-[2rem] border p-7 sm:p-10 ${cardSurfaceClass}`}
+                className={`relative rounded-[1.75rem] sm:rounded-[2rem] border p-5 sm:p-10 ${
+                  c.cardStyle === "letter" ? "mt-6" : ""
+                } ${cardSurfaceClass}`}
                 style={{
                   backgroundColor: cardBg,
                   borderColor: theme.cardBorder,
@@ -298,10 +300,10 @@ export function SurpriseExperience({
                 {/* Wax seal badge for letter style */}
                 {c.cardStyle === "letter" && (
                   <div
-                    className="mx-auto -mt-12 mb-5 w-14 h-14 rounded-full flex items-center justify-center shadow-luxe border-2 border-white/80 text-white"
+                    className="mx-auto -mt-11 sm:-mt-14 mb-4 sm:mb-5 w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center shadow-luxe border-2 border-white/80 text-white"
                     style={{ backgroundColor: theme.sealColor }}
                   >
-                    <Heart className="w-6 h-6 fill-current" />
+                    <Heart className="w-5 h-5 sm:w-6 sm:h-6 fill-current" />
                   </div>
                 )}
 
@@ -440,20 +442,24 @@ export function SurpriseExperience({
       </main>
 
       {/* Progress dots */}
-      <footer className="relative z-10 pb-6 flex items-center justify-center gap-2">
+      <footer className="relative z-10 pb-[max(1.25rem,env(safe-area-inset-bottom))] flex items-center justify-center gap-1">
         {[1, 2, 3, 4].map((dot) => (
           <button
             key={dot}
             type="button"
             onClick={() => setScreen(dot as 1 | 2 | 3 | 4)}
             aria-label={`Go to surprise screen ${dot}`}
-            className="h-2 rounded-full transition-all duration-300"
-            style={{
-              width: screen === dot ? 26 : 8,
-              backgroundColor: accent,
-              opacity: screen === dot ? 1 : 0.35,
-            }}
-          />
+            className="p-2 flex items-center justify-center"
+          >
+            <span
+              className="block h-2 rounded-full transition-all duration-300"
+              style={{
+                width: screen === dot ? 26 : 8,
+                backgroundColor: accent,
+                opacity: screen === dot ? 1 : 0.35,
+              }}
+            />
+          </button>
         ))}
       </footer>
     </div>

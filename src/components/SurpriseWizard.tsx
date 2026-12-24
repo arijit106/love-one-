@@ -587,12 +587,13 @@ export function SurpriseWizard() {
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <div className="max-w-6xl mx-auto px-3.5 sm:px-6 py-5 sm:py-10 pb-10">
       {/* Progress Indicator */}
-      <div className="max-w-3xl mx-auto mb-8">
-        <div className="flex items-center justify-between mb-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rosewood-600">
-            {editSlug ? "Editing Surprise" : "Create Your Surprise"} • Step {draft.step} of 8
+      <div className="max-w-3xl mx-auto mb-5 sm:mb-8">
+        <div className="flex items-center justify-between gap-2 mb-2.5">
+          <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-rosewood-600">
+            {editSlug ? "Editing" : "Step"} {draft.step} of 8
+            <span className="sm:hidden"> • {STEP_LABELS[draft.step - 1]}</span>
           </p>
           {!editSlug && (
             <button
@@ -602,7 +603,7 @@ export function SurpriseWizard() {
                 setDraft(INITIAL_DRAFT);
                 toast("Started a fresh surprise draft.", "info");
               }}
-              className="text-xs text-rosewood-600/80 hover:text-rosewood-800 underline underline-offset-2"
+              className="text-xs text-rosewood-600/80 hover:text-rosewood-800 underline underline-offset-2 shrink-0"
             >
               Reset Draft
             </button>
@@ -653,7 +654,7 @@ export function SurpriseWizard() {
         <div
           className={`${
             draft.step === 8 ? "lg:col-span-7" : ""
-          } rounded-[2rem] bg-white/90 backdrop-blur-md border border-rosewood-100 shadow-luxe p-6 sm:p-8`}
+          } rounded-[1.5rem] sm:rounded-[2rem] bg-white/90 backdrop-blur-md border border-rosewood-100 shadow-luxe p-4 sm:p-8`}
         >
           <AnimatePresence mode="wait">
             {/* STEP 1: SENDER INFO */}
@@ -685,7 +686,7 @@ export function SurpriseWizard() {
                       onChange={(e) => update("senderName", e.target.value)}
                       placeholder="e.g., Arjun, Riya, Rahul..."
                       maxLength={80}
-                      className="w-full rounded-2xl border border-rosewood-200 bg-white px-4 py-3.5 text-sm text-rosewood-950 placeholder:text-rosewood-300 focus:border-rosewood-500 focus:ring-2 focus:ring-rosewood-100 outline-none transition"
+                      className="w-full rounded-2xl border border-rosewood-200 bg-white px-4 py-3.5 text-base sm:text-sm text-rosewood-950 placeholder:text-rosewood-300 focus:border-rosewood-500 focus:ring-2 focus:ring-rosewood-100 outline-none transition"
                     />
                   </div>
 
@@ -699,7 +700,7 @@ export function SurpriseWizard() {
                       onChange={(e) => update("senderNickname", e.target.value)}
                       placeholder="What do they lovingly call you?"
                       maxLength={60}
-                      className="w-full rounded-2xl border border-rosewood-200 bg-white px-4 py-3.5 text-sm text-rosewood-950 placeholder:text-rosewood-300 focus:border-rosewood-500 focus:ring-2 focus:ring-rosewood-100 outline-none transition"
+                      className="w-full rounded-2xl border border-rosewood-200 bg-white px-4 py-3.5 text-base sm:text-sm text-rosewood-950 placeholder:text-rosewood-300 focus:border-rosewood-500 focus:ring-2 focus:ring-rosewood-100 outline-none transition"
                     />
                   </div>
 
@@ -716,7 +717,7 @@ export function SurpriseWizard() {
                       onChange={(e) => update("senderEmail", e.target.value)}
                       placeholder="you@example.com"
                       maxLength={120}
-                      className="w-full rounded-2xl border border-rosewood-200 bg-white px-4 py-3.5 text-sm text-rosewood-950 placeholder:text-rosewood-300 focus:border-rosewood-500 focus:ring-2 focus:ring-rosewood-100 outline-none transition"
+                      className="w-full rounded-2xl border border-rosewood-200 bg-white px-4 py-3.5 text-base sm:text-sm text-rosewood-950 placeholder:text-rosewood-300 focus:border-rosewood-500 focus:ring-2 focus:ring-rosewood-100 outline-none transition"
                     />
                   </div>
                 </div>
@@ -753,7 +754,7 @@ export function SurpriseWizard() {
                         onChange={(e) => update("recipientName", e.target.value)}
                         placeholder="e.g., Priya, Maa, Rahul..."
                         maxLength={80}
-                        className="w-full rounded-2xl border border-rosewood-200 bg-white px-4 py-3.5 text-sm text-rosewood-950 placeholder:text-rosewood-300 focus:border-rosewood-500 focus:ring-2 focus:ring-rosewood-100 outline-none transition"
+                        className="w-full rounded-2xl border border-rosewood-200 bg-white px-4 py-3.5 text-base sm:text-sm text-rosewood-950 placeholder:text-rosewood-300 focus:border-rosewood-500 focus:ring-2 focus:ring-rosewood-100 outline-none transition"
                       />
                     </div>
                     <div>
@@ -766,7 +767,7 @@ export function SurpriseWizard() {
                         onChange={(e) => update("recipientNickname", e.target.value)}
                         placeholder="e.g., Didi, Sunshine, Jaan..."
                         maxLength={60}
-                        className="w-full rounded-2xl border border-rosewood-200 bg-white px-4 py-3.5 text-sm text-rosewood-950 placeholder:text-rosewood-300 focus:border-rosewood-500 focus:ring-2 focus:ring-rosewood-100 outline-none transition"
+                        className="w-full rounded-2xl border border-rosewood-200 bg-white px-4 py-3.5 text-base sm:text-sm text-rosewood-950 placeholder:text-rosewood-300 focus:border-rosewood-500 focus:ring-2 focus:ring-rosewood-100 outline-none transition"
                       />
                     </div>
                   </div>
@@ -793,7 +794,7 @@ export function SurpriseWizard() {
                       onChange={(e) => update("relationshipDetails", e.target.value)}
                       placeholder="e.g., Our rainy evening coffee walk, how she always stays up waiting for me, the trip to Darjeeling..."
                       maxLength={400}
-                      className="w-full rounded-2xl border border-rosewood-200 bg-white px-4 py-3 text-sm text-rosewood-950 placeholder:text-rosewood-300 focus:border-rosewood-500 focus:ring-2 focus:ring-rosewood-100 outline-none transition resize-none"
+                      className="w-full rounded-2xl border border-rosewood-200 bg-white px-4 py-3 text-base sm:text-sm text-rosewood-950 placeholder:text-rosewood-300 focus:border-rosewood-500 focus:ring-2 focus:ring-rosewood-100 outline-none transition resize-none"
                     />
                   </div>
                 </div>
@@ -856,7 +857,7 @@ export function SurpriseWizard() {
                       onChange={(e) => update("customRelationship", e.target.value)}
                       placeholder="e.g., Mentor, Cousin, Teacher, Grandmother..."
                       maxLength={80}
-                      className="w-full rounded-2xl border border-rosewood-200 bg-white px-4 py-3.5 text-sm text-rosewood-950 focus:border-rosewood-500 focus:ring-2 focus:ring-rosewood-100 outline-none"
+                      className="w-full rounded-2xl border border-rosewood-200 bg-white px-4 py-3.5 text-base sm:text-sm text-rosewood-950 focus:border-rosewood-500 focus:ring-2 focus:ring-rosewood-100 outline-none"
                     />
                   </div>
                 )}
@@ -921,7 +922,7 @@ export function SurpriseWizard() {
                       onChange={(e) => update("customOccasion", e.target.value)}
                       placeholder="e.g., Wishing luck before her final exams, celebrating moving to a new city..."
                       maxLength={160}
-                      className="w-full rounded-2xl border border-rosewood-200 bg-white px-4 py-3.5 text-sm text-rosewood-950 focus:border-rosewood-500 focus:ring-2 focus:ring-rosewood-100 outline-none"
+                      className="w-full rounded-2xl border border-rosewood-200 bg-white px-4 py-3.5 text-base sm:text-sm text-rosewood-950 focus:border-rosewood-500 focus:ring-2 focus:ring-rosewood-100 outline-none"
                     />
                   </div>
                 )}
@@ -1057,7 +1058,7 @@ export function SurpriseWizard() {
                     onChange={(e) => update("customInstructions", e.target.value)}
                     placeholder="e.g., Mention her love for rainy evenings and tea, keep it shy and gentle..."
                     maxLength={400}
-                    className="w-full rounded-2xl border border-rosewood-200 bg-white px-4 py-3 text-sm text-rosewood-950 placeholder:text-rosewood-300 focus:border-rosewood-500 focus:ring-2 focus:ring-rosewood-100 outline-none resize-none"
+                    className="w-full rounded-2xl border border-rosewood-200 bg-white px-4 py-3 text-base sm:text-sm text-rosewood-950 placeholder:text-rosewood-300 focus:border-rosewood-500 focus:ring-2 focus:ring-rosewood-100 outline-none resize-none"
                   />
                 </div>
               </motion.div>
@@ -1178,7 +1179,7 @@ export function SurpriseWizard() {
                               ? "Paste your Gemini key (AIza...)"
                               : "Paste your OpenAI key (sk-...)"
                           }
-                          className="flex-1 rounded-xl border border-amber-300 bg-white px-3.5 py-2 text-xs text-rosewood-950 outline-none focus:border-rosewood-500"
+                          className="flex-1 rounded-xl border border-amber-300 bg-white px-3.5 py-2.5 text-base sm:text-xs text-rosewood-950 outline-none focus:border-rosewood-500"
                         />
                         <button
                           type="button"
@@ -1393,7 +1394,7 @@ export function SurpriseWizard() {
                         }
                         placeholder="Write straight from your heart here — in English, বাংলা, हिन्दी, Banglish, or Hinglish..."
                         maxLength={4000}
-                        className="w-full rounded-2xl border border-rosewood-200 bg-white px-4 py-3.5 text-sm leading-relaxed text-rosewood-950 placeholder:text-rosewood-300 focus:border-rosewood-500 focus:ring-2 focus:ring-rosewood-100 outline-none resize-y"
+                        className="w-full rounded-2xl border border-rosewood-200 bg-white px-4 py-3.5 text-base sm:text-sm leading-relaxed text-rosewood-950 placeholder:text-rosewood-300 focus:border-rosewood-500 focus:ring-2 focus:ring-rosewood-100 outline-none resize-y"
                       />
                     </div>
 
@@ -1409,7 +1410,7 @@ export function SurpriseWizard() {
                             onChange={(e) => setCombineText(e.target.value)}
                             placeholder="e.g., P.S. Meet me at our favorite café at 6 ❤️"
                             maxLength={400}
-                            className="flex-1 rounded-xl border border-rosewood-200 bg-white px-3.5 py-2 text-xs text-rosewood-950 outline-none focus:border-rosewood-500"
+                            className="flex-1 rounded-xl border border-rosewood-200 bg-white px-3.5 py-2.5 text-base sm:text-xs text-rosewood-950 outline-none focus:border-rosewood-500"
                           />
                           <button
                             type="button"
@@ -1659,7 +1660,7 @@ export function SurpriseWizard() {
                   </div>
 
                   {draft.musicEnabled && (
-                    <div className="grid grid-cols-3 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       {MUSIC_MOODS.map((m) => (
                         <button
                           key={m.id}
@@ -1684,13 +1685,13 @@ export function SurpriseWizard() {
             )}
           </AnimatePresence>
 
-          {/* Navigation Footer */}
-          <div className="mt-8 pt-6 border-t border-rosewood-100 flex items-center justify-between gap-3">
+          {/* Navigation Footer (sticky on mobile for thumb-friendly navigation) */}
+          <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-rosewood-100 sticky sm:static bottom-0 z-20 -mx-4 sm:mx-0 px-4 sm:px-0 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pb-0 bg-white/95 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none rounded-b-[1.5rem] sm:rounded-none flex items-center justify-between gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={goBack}
               disabled={draft.step === 1}
-              className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full text-sm font-medium text-rosewood-800 border border-rosewood-200 bg-white hover:bg-rosewood-50 disabled:opacity-40 transition"
+              className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 min-h-[46px] rounded-full text-sm font-medium text-rosewood-800 border border-rosewood-200 bg-white hover:bg-rosewood-50 disabled:opacity-40 transition shrink-0"
             >
               <ArrowLeft className="w-4 h-4" />
               Back
@@ -1700,7 +1701,7 @@ export function SurpriseWizard() {
               <button
                 type="button"
                 onClick={goNext}
-                className="inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-rosewood-500 to-rosewood-700 shadow-md hover:shadow-glow hover:-translate-y-0.5 transition-all"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 sm:px-7 min-h-[46px] rounded-full text-sm font-semibold text-white bg-gradient-to-r from-rosewood-500 to-rosewood-700 shadow-md hover:shadow-glow hover:-translate-y-0.5 transition-all"
               >
                 Next
                 <ArrowRight className="w-4 h-4" />
@@ -1710,7 +1711,7 @@ export function SurpriseWizard() {
                 type="button"
                 onClick={handlePublish}
                 disabled={submitting}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-rosewood-500 via-rosewood-600 to-rosewood-700 shadow-luxe hover:shadow-glow disabled:opacity-60 transition-all"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 sm:px-7 min-h-[46px] rounded-full text-sm font-semibold text-white bg-gradient-to-r from-rosewood-500 via-rosewood-600 to-rosewood-700 shadow-luxe hover:shadow-glow disabled:opacity-60 transition-all"
               >
                 {submitting ? (
                   <>
@@ -1719,8 +1720,8 @@ export function SurpriseWizard() {
                   </>
                 ) : (
                   <>
-                    <Heart className="w-4 h-4 fill-white" />
-                    {editSlug ? "Save Changes" : "Generate Surprise Link"}
+                    <Heart className="w-4 h-4 fill-white shrink-0" />
+                    <span className="truncate">{editSlug ? "Save Changes" : "Generate Link"}</span>
                   </>
                 )}
               </button>
@@ -1744,11 +1745,11 @@ export function SurpriseWizard() {
       {/* Mobile Live Preview Modal */}
       {mobilePreviewOpen && (
         <div
-          className="fixed inset-0 z-[95] bg-rosewood-950/75 backdrop-blur-sm flex items-center justify-center p-3"
+          className="fixed inset-0 z-[95] bg-rosewood-950/75 backdrop-blur-sm flex items-center justify-center p-0 sm:p-4"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-md max-h-[92vh] overflow-y-auto rounded-[2rem]">
+          <div className="w-full h-[100dvh] sm:h-auto sm:max-w-md sm:max-h-[92dvh] overflow-y-auto rounded-none sm:rounded-[2rem]">
             <SurpriseExperience
               surprise={previewSurprise}
               isPreview

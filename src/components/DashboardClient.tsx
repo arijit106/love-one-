@@ -158,7 +158,7 @@ export function DashboardClient() {
 
       {/* Newly Created Celebration Share Card */}
       {highlightedItem && (
-        <div className="rounded-[2rem] bg-gradient-to-br from-rosewood-900 via-rosewood-800 to-rosewood-950 text-white p-6 sm:p-8 shadow-luxe space-y-5">
+        <div className="rounded-[1.75rem] sm:rounded-[2rem] bg-gradient-to-br from-rosewood-900 via-rosewood-800 to-rosewood-950 text-white p-5 sm:p-8 shadow-luxe space-y-5">
           <div className="flex items-start gap-4">
             <div className="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
               <Sparkles className="w-6 h-6 text-rosewood-200" />
@@ -199,7 +199,7 @@ export function DashboardClient() {
             </button>
           </div>
 
-          <div className="flex flex-wrap gap-2.5">
+          <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-2.5">
             <a
               href={buildWhatsAppShareUrl(
                 buildShareLink(highlightedItem.public_slug),
@@ -207,7 +207,7 @@ export function DashboardClient() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-emerald-500 hover:bg-emerald-600 text-white shadow-md transition"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-full text-sm font-semibold bg-emerald-500 hover:bg-emerald-600 text-white shadow-md transition"
             >
               <MessageCircle className="w-4 h-4" />
               Share on WhatsApp
@@ -215,7 +215,7 @@ export function DashboardClient() {
             <button
               type="button"
               onClick={() => handleNativeShare(highlightedItem)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-white/15 hover:bg-white/25 border border-white/25 text-white transition"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-full text-sm font-semibold bg-white/15 hover:bg-white/25 border border-white/25 text-white transition"
             >
               <Share2 className="w-4 h-4" />
               Share via Other Apps
@@ -223,7 +223,7 @@ export function DashboardClient() {
             <Link
               href={`/surprise/${highlightedItem.public_slug}`}
               target="_blank"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-white/15 hover:bg-white/25 border border-white/25 text-white transition"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-full text-sm font-semibold bg-white/15 hover:bg-white/25 border border-white/25 text-white transition"
             >
               <Eye className="w-4 h-4" />
               Preview Surprise
@@ -231,7 +231,7 @@ export function DashboardClient() {
             <button
               type="button"
               onClick={() => setConfirmDeleteSlug(highlightedItem.public_slug)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium bg-rose-500/20 hover:bg-rose-500/35 border border-rose-300/30 text-rose-100 transition"
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 sm:py-2.5 rounded-full text-sm font-medium bg-rose-500/20 hover:bg-rose-500/35 border border-rose-300/30 text-rose-100 transition"
             >
               <Trash2 className="w-4 h-4" />
               Delete Surprise
@@ -321,11 +321,11 @@ export function DashboardClient() {
                 </div>
 
                 {/* Actions */}
-                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full md:w-auto shrink-0">
                   <Link
                     href={`/surprise/${item.public_slug}`}
                     target="_blank"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-rosewood-50 text-rosewood-900 hover:bg-rosewood-100 transition"
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl text-xs font-semibold bg-rosewood-50 text-rosewood-900 hover:bg-rosewood-100 transition"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     Preview
@@ -333,7 +333,7 @@ export function DashboardClient() {
                   <button
                     type="button"
                     onClick={() => handleCopy(item.public_slug)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-rosewood-200 text-rosewood-900 hover:bg-rosewood-50 transition"
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl text-xs font-semibold bg-white border border-rosewood-200 text-rosewood-900 hover:bg-rosewood-50 transition"
                   >
                     {copiedSlug === item.public_slug ? (
                       <Check className="w-3.5 h-3.5 text-emerald-600" />
@@ -349,14 +349,14 @@ export function DashboardClient() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition"
+                    className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
                     WhatsApp
                   </a>
                   <Link
                     href={`/create?edit=${encodeURIComponent(item.public_slug)}`}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-white border border-rosewood-200 text-rosewood-800 hover:bg-rosewood-50 transition"
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl text-xs font-medium bg-white border border-rosewood-200 text-rosewood-800 hover:bg-rosewood-50 transition"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
                     Edit
@@ -365,9 +365,10 @@ export function DashboardClient() {
                     type="button"
                     onClick={() => setConfirmDeleteSlug(item.public_slug)}
                     aria-label="Delete surprise"
-                    className="p-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 transition"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:p-2 rounded-xl border border-rose-200 text-xs font-medium text-rose-600 hover:bg-rose-50 transition"
                   >
                     <Trash2 className="w-4 h-4" />
+                    <span className="sm:hidden">Delete</span>
                   </button>
                 </div>
               </div>

@@ -15,18 +15,34 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
   }
 
   body {
     background-color: #fff8f5;
     color: #2b0c18;
     overflow-x: hidden;
+    min-height: 100dvh;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
   }
 
   ::selection {
     background: #ffccd9;
     color: #4a1228;
   }
+}
+
+.safe-pt {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+
+.safe-pb {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
 }
 
 /* Soft ambient paper texture */

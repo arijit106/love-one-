@@ -23,7 +23,17 @@ export function PhotoUploaderCropper({ value, onChange }: PhotoUploaderCropperPr
   const dragStartRef = useRef({ x: 0, y: 0, ox: 0, oy: 0 });
   const [uploading, setUploading] = useState(false);
   const [dragOverDropzone, setDragOverDropzone] = useState(false);
-  const previewBoxSize = 280;
+  const [previewBoxSize, setPreviewBoxSize] = useState(280);
+
+  useEffect(() => {
+    const updateSize = () => {
+      const next = Math.max(210, Math.min(280, window.innerWidth - 76));
+      setPreviewBoxSize(next);
+    };
+    updateSize();
+    window.addEventListener("resize", updateSize);
+    return () => window.removeEventListener("resize", updateSize);
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -232,12 +242,12 @@ export function PhotoUploaderCropper({ value, onChange }: PhotoUploaderCropperPr
       {/* Crop & Reposition Modal */}
       {rawSrc && (
         <div
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-rosewood-950/65 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-rosewood-950/65 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Crop and reposition photo"
         >
-          <div className="bg-white rounded-3xl shadow-luxe w-full max-w-md p-6 space-y-5">
+          <div className="bg-white rounded-3xl shadow-luxe w-full max-w-md max-h-[92dvh] overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-5 my-auto">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Crop className="w-5 h-5 text-rosewood-600" />

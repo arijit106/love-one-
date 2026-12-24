@@ -378,7 +378,7 @@ export function LandingInteractive() {
           </p>
         </div>
 
-        <div className="max-w-3xl mx-auto rounded-[2.25rem] p-2 sm:p-3 bg-white/80 border border-rosewood-200/70 shadow-luxe">
+        <div className="max-w-3xl mx-auto rounded-[1.75rem] sm:rounded-[2.25rem] p-1 sm:p-3 bg-white/80 border border-rosewood-200/70 shadow-luxe">
           <SurpriseExperience surprise={EXAMPLE_SURPRISE} isPreview />
         </div>
       </section>
@@ -451,12 +451,12 @@ export function LandingInteractive() {
       {/* Interactive Demo Modal triggered from Hero */}
       {demoModalOpen && (
         <div
-          className="fixed inset-0 z-[90] bg-rosewood-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+          className="fixed inset-0 z-[90] bg-rosewood-950/70 backdrop-blur-sm flex items-center justify-center p-0 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label="Example surprise preview"
         >
-          <div className="w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-[2rem] shadow-luxe">
+          <div className="w-full h-[100dvh] sm:h-auto sm:max-w-xl sm:max-h-[92dvh] overflow-y-auto rounded-none sm:rounded-[2rem] shadow-luxe">
             <SurpriseExperience
               surprise={EXAMPLE_SURPRISE}
               isPreview

@@ -168,7 +168,7 @@ export function AdminClient() {
                 onChange={(e) => setAdminKey(e.target.value)}
                 placeholder="Admin passphrase"
                 required
-                className="w-full rounded-2xl border border-rosewood-200 bg-white pl-10 pr-4 py-3 text-sm text-rosewood-950 outline-none focus:border-rosewood-500 focus:ring-2 focus:ring-rosewood-100"
+                className="w-full rounded-2xl border border-rosewood-200 bg-white pl-10 pr-4 py-3 text-base sm:text-sm text-rosewood-950 outline-none focus:border-rosewood-500 focus:ring-2 focus:ring-rosewood-100"
               />
             </div>
 
@@ -363,7 +363,66 @@ export function AdminClient() {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile stacked cards */}
+        <div className="md:hidden space-y-3">
+          {filteredSurprises.map((s) => (
+            <div
+              key={s.id}
+              className="rounded-2xl border border-rosewood-100 bg-rosewood-50/35 p-4 space-y-2.5"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="font-serif text-base font-semibold text-rosewood-950 truncate">
+                    {s.recipient_name}
+                  </p>
+                  <p className="text-xs text-rosewood-700/85">
+                    {s.occasion} • {s.language}
+                  </p>
+                </div>
+                <span
+                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${
+                    s.is_expired || !s.is_active
+                      ? "bg-slate-100 text-slate-600"
+                      : "bg-emerald-50 text-emerald-700"
+                  }`}
+                >
+                  {s.is_expired || !s.is_active ? "Expired" : "Active"}
+                </span>
+              </div>
+              <div className="flex items-center justify-between pt-1 border-t border-rosewood-100/80 text-[11px] text-rosewood-600">
+                <span>
+                  {s.view_count} views • {formatShortDate(s.created_at)}
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <Link
+                    href={`/surprise/${s.public_slug}`}
+                    target="_blank"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-rosewood-200 text-rosewood-800 font-medium"
+                  >
+                    <ExternalLink className="w-3 h-3" />
+                    Open
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(s.public_slug)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 font-medium"
+                  >
+                    <Trash2 className="w-3 h-3" />
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+          {filteredSurprises.length === 0 && (
+            <p className="py-6 text-center text-xs text-rosewood-500">
+              No surprises in this filter.
+            </p>
+          )}
+        </div>
+
+        {/* Desktop table */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="border-b border-rosewood-100 text-rosewood-600 uppercase tracking-wider">
               <tr>
@@ -439,7 +498,40 @@ export function AdminClient() {
           Success: {data.stats.aiSuccessCount} • Errors: {data.stats.aiErrorCount} • Private message contents are never logged here.
         </p>
 
-        <div className="overflow-x-auto">
+        {/* Mobile stacked AI logs */}
+        <div className="md:hidden space-y-2.5">
+          {data.recentAiLogs.map((l) => (
+            <div
+              key={l.id}
+              className="rounded-2xl border border-rosewood-100 bg-rosewood-50/30 p-3.5 text-xs space-y-1"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono font-semibold text-rosewood-950">{l.provider}</span>
+                <span
+                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                    l.success
+                      ? "bg-emerald-50 text-emerald-700"
+                      : "bg-rose-50 text-rose-700"
+                  }`}
+                >
+                  {l.success ? "OK" : "Error"}
+                </span>
+              </div>
+              <p className="text-rosewood-800">
+                {l.occasion} • {l.language} • {l.message_length}
+              </p>
+              <p className="text-[11px] text-rosewood-500">{formatShortDate(l.created_at)}</p>
+            </div>
+          ))}
+          {data.recentAiLogs.length === 0 && (
+            <p className="py-4 text-center text-xs text-rosewood-500">
+              No AI generation calls recorded yet.
+            </p>
+          )}
+        </div>
+
+        {/* Desktop AI logs table */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="border-b border-rosewood-100 text-rosewood-600 uppercase tracking-wider">
               <tr>
