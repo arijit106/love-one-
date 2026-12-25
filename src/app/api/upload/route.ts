@@ -62,10 +62,19 @@ export async function POST(req: Request) {
       storage: getStorageMode(),
     });
   } catch (err) {
-    console.error("[LOVEONE Upload Error]", err);
-    return NextResponse.json(
-      { error: "Could not save the uploaded photo. Please try again." },
-      { status: 500 }
-    );
+    const msg = err instanceof Error ? err.message : "";
+    console.error("[LOVEONE Upload Error]", msg);
+    let userError = "Could not save the uploaded photo. Please try again.";
+    if (/bucket not found/i.test(msg)) {
+      userError =
+        "Storage bucket 'surprise-photos' is missing. Run supabase/schema.sql in your Supabase SQL Editor.";
+    } else if (/invalid api key|jwt|unauthorized|signature/i.test(msg)) {
+      userError =
+        "Supabase credentials look invalid. Check NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel.";
+    } else if (/row-level security|policy/i.test(msg)) {
+      userError =
+        "Supabase Storage blocked the upload. Make sure SUPABASE_SERVICE_ROLE_KEY is set on Vercel.";
+    }
+    return NextResponse.json({ error: userError }, { status: 500 });
   }
 }

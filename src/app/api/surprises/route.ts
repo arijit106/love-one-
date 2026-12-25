@@ -147,10 +147,19 @@ export async function POST(req: Request) {
       { status: 201 }
     );
   } catch (err) {
-    console.error("[LOVEONE Create Error]", err);
-    return NextResponse.json(
-      { error: "Unable to save your surprise right now. Please try again." },
-      { status: 500 }
-    );
+    const msg = err instanceof Error ? err.message : "";
+    console.error("[LOVEONE Create Error]", msg);
+    let userError = "Unable to save your surprise right now. Please try again.";
+    if (/could not find the table|relation .* does not exist/i.test(msg)) {
+      userError =
+        "Database tables are not set up yet. Run supabase/schema.sql in your Supabase SQL Editor.";
+    } else if (/invalid api key|jwt|unauthorized|signature/i.test(msg)) {
+      userError =
+        "Supabase credentials look invalid. Check NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel.";
+    } else if (/row-level security|permission denied/i.test(msg)) {
+      userError =
+        "Supabase blocked saving the surprise. Make sure SUPABASE_SERVICE_ROLE_KEY is set on Vercel.";
+    }
+    return NextResponse.json({ error: userError }, { status: 500 });
   }
 }

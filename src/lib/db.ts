@@ -549,11 +549,29 @@ export async function saveUploadedImage(
   const sb = getSupabaseAdmin();
   if (sb) {
     const bucket = process.env.SUPABASE_STORAGE_BUCKET?.trim() || "surprise-photos";
-    const { error } = await sb.storage.from(bucket).upload(filename, buffer, {
+    let { error } = await sb.storage.from(bucket).upload(filename, buffer, {
       contentType: mime,
       cacheControl: "31536000",
       upsert: false,
     });
+
+    // If the storage bucket hasn't been created yet, create it automatically and retry once
+    if (error && /bucket not found/i.test(error.message)) {
+      await sb.storage
+        .createBucket(bucket, {
+          public: true,
+          fileSizeLimit: 5242880,
+          allowedMimeTypes: ["image/jpeg", "image/png", "image/webp"],
+        })
+        .catch(() => {});
+      const retry = await sb.storage.from(bucket).upload(filename, buffer, {
+        contentType: mime,
+        cacheControl: "31536000",
+        upsert: false,
+      });
+      error = retry.error;
+    }
+
     if (error) {
       throw new Error(`Supabase Storage upload failed: ${error.message}`);
     }
